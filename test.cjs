@@ -69,6 +69,7 @@ async function test(){
     if(output)fs.writeFileSync(path.join(output,id,'fahrt.json'),JSON.stringify(shots,null,2)+'\n');
     await keys();await click('#panels .primary');await advance(2);
     const fresh=await inspect();assert.equal(fresh.phase,'playing');assert.equal(fresh.frame,2);
+    if(typeof stress==='function')await stress({p,play,advance,keys,inspect,click});
     assert.deepEqual(errors,[]);
   }finally{await browser.close()}
 }

@@ -6,12 +6,25 @@ Auf der Flanke einer großen Welle zählt jeder gefahrene Meter. Der Abstand zur
 
 ## Start und Steuerung
 
-„Anpaddeln“ anklicken oder die Eingabetaste drücken. Für das Spiel genügen die Datei `index.html` und ein Browser mit WebGL 2. Beim Öffnen lädt der Browser Three.js 0.180.0 von jsDelivr. Modelle, Texturen und Ton entstehen im Browser.
+„Anpaddeln“ anklicken oder die Eingabetaste drücken. Für das Spiel genügen die Datei `index.html` und ein Browser mit WebGL 2. Three.js 0.180.0 ist eingebettet. Alleine kannst du auch ohne Netz spielen. Modelle, Texturen und Ton entstehen im Browser.
 
 - Links und rechts oder A und D lenken und drehen das Brett in der Luft. Nach rechts gewinnst du Vorsprung.
 - Unten oder S zum Beschleunigen. Oben, W oder Leertaste bis zum Absprung halten.
 - Mit gedrückter Maustaste in die gewünschte Richtung ziehen. Auf dem Handy links den Steuerkreis bewegen und rechts „Sprung“ halten.
-- Mit P oder Escape pausieren oder weiterspielen. Der Lautsprecher schaltet den Ton um.
+- Im Einzelspiel mit P oder Escape pausieren oder weiterspielen.
+- Der Lautsprecher schaltet den Ton um.
+
+## Online zu zweit
+
+Strecke, Sprünge und Drehungen ergeben Punkte. Die höhere Punktzahl gewinnt.
+
+1. Auf der Startseite „Online zu zweit“ wählen. „Raum erstellen“ anklicken und den Link an eine Person schicken. Den Tab geöffnet lassen.
+2. Link auf dem zweiten Gerät öffnen und „Beitreten“ wählen. Sobald beide da sind, startet die erste Person die Runde.
+3. Die Online-Anzeige öffnet die gemeinsame Pause. Nach einer kurzen Unterbrechung auf „Fortsetzen“ drücken. Für eine Revanche stimmen beide zu.
+
+Die Leitung startet und pausiert die Runde. Beide Browser führen einen eigenen Lauf nach denselben Regeln aus. Der geglättete türkisfarbene Schatten zeigt den empfangenen Standort in der Nähe. Er hat keinen Einfluss auf Kollisionen oder Punkte. Die Wertung beruht auf gegenseitigem Vertrauen.
+
+Den Link privat behandeln. Er öffnet den freien Platz. Für den Verbindungsaufbau werden PeerJS Cloud und Google STUN verwendet. Beim direkten Spielen kann die andere Person deine IP-Adresse sehen. Bei gesperrten Verbindungen hilft gegebenenfalls ein eigener TURN-Server. Einstellungen dafür bleiben im Tab. Wird der Tab mit dem Spielstand geschlossen, ist die Runde beendet. [Technik und Datenschutz](docs/ARCHITEKTUR.md)
 
 Bestleistung und Ton bleiben lokal im Browser.
 
@@ -56,10 +69,28 @@ Die Sonne scheint durch die Kante. Hinter dem Brett klappt der Kamm ein, bei noc
 Die Fahrt umfasst Beschleunigen, Absprung, Drehung, Landung, Einholen durch die Brandung, Pause und Neustart. Alle fünf Durchgänge endeten nach 103 Metern mit 348 Punkten. Für die erste Sichtung, die drei Verbesserungsrunden und die Schlusskontrolle entstanden je zwölf Bilder in Chrome, davon jeweils mindestens zwei im beschriebenen Moment. Die Bildfolge lässt sich mit Node.js, Playwright und installiertem Google Chrome erneut erzeugen. Der Test steuert den Animationstakt und verwendet die Eingaben des Spiels.
 
 ```sh
-npm install --no-save --package-lock=false playwright
-node test.cjs /tmp/brecherkante-bilder
+npm ci --ignore-scripts
+node test.cjs brecherkante-bilder
 ```
 
-Bei normalem Browser-Takt ergab die kurze Messung in Chrome auf einem Mac mit M5 Max 60 Bilder pro Sekunde bei 1440 × 810 Renderpixeln. 95 Prozent der Zeitabstände lagen bei höchstens 16,7 ms. Die Leistung auf anderen Geräten kann abweichen. Schmale Bildschirme und Touch wurden in Chrome emuliert. Die Welle verwendet ein bewegtes Gitter und kurze Sprühbahnen. Eine vollständige Flüssigkeitssimulation entfällt.
+Bei normalem Browser-Takt ergab die kurze Messung in Chrome auf einem Mac mit M5 Max 60 Bilder pro Sekunde bei 1440 × 810 Renderpixeln. 95 Prozent der Zeitabstände lagen bei höchstens 16,8 ms. Die Leistung auf anderen Geräten kann abweichen. Schmale Bildschirme und Touch wurden in Chrome emuliert. Die Welle verwendet ein bewegtes Gitter und kurze Sprühbahnen. Eine vollständige Flüssigkeitssimulation entfällt.
 
 Das Brett folgt einer berechneten Wellenflanke. Die Gischt kann den kleinen Surfer gegen Ende kurz verdecken. Eine freie Fahrt weg von der Welle ist nicht vorgesehen.
+
+## Nachbauen und prüfen
+
+Für die Entwicklung braucht es Node.js, npm und Google Chrome. Firefox und WebKit werden für die zusätzliche Browserprüfung über Playwright installiert.
+
+```sh
+npm ci --ignore-scripts
+npm run build
+npm run check
+npm test
+npx playwright install firefox webkit
+npm run test:browser
+npm run test:online
+```
+
+Die Browserprüfung startet die Datei und eine lokale Website jeweils in Chrome, Firefox und WebKit. Sie kontrolliert in Chrome zusätzlich ausgewählte Hinweise zur Barrierefreiheit mit axe-core. Die Online-Prüfung benötigt Internet. Zwei getrennte Chrome-Prozesse öffnen einen echten Raum, unterbrechen die Verbindung und prüfen Fortsetzen, Ergebnis, Revanche und Verlassen. Das ist keine Prüfung an zwei physischen Geräten in verschiedenen Netzen.
+
+[Projektauftrag und Erkenntnisse](PROMPT.md) · [Architektur](docs/ARCHITEKTUR.md)
