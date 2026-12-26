@@ -75,3 +75,33 @@ Ein regelmäßig abgetastetes Dreiecksnetz in Three.js und eine gemeinsame Profi
 Die Fahrt umfasst Beschleunigen, Absprung, Drehung, Landung, Einholen durch die Brandung, Pause und Neustart. Alle fünf Durchgänge endeten nach 103 Metern mit 348 Punkten. Die Sonne scheint durch die Kante. Hinter dem Brett klappt der Kamm ein, bei noch 5,7 Metern Vorsprung. Prüfe den Vergleich bei identischer Eingabefolge. Miss die Bildrate mit laufender Uhr. Prüfe Start und Steuerung bei 320 Pixeln Breite, Hoch- und Querformat. Spiele zu zweit bis zur Wertung, trenne den Datenkanal und prüfe Wiederaufnahme und Revanche. Protokolliere, was wirklich auf Geräten und was in Browserprozessen geprüft wurde.
 
 Das Brett folgt einer berechneten Wellenflanke. Die Gischt kann den kleinen Surfer gegen Ende kurz verdecken. Eine freie Fahrt weg von der Welle ist nicht vorgesehen.
+
+## Grafik und Steuerung · 26. Dezember 2026
+
+Bleib vor der Gischt. Hol an der Wellenflanke Schwung, spring über den Kamm und drehe das Brett in der Luft. Erhalte Regeln, Spielstände und vorhandene Spielarten. Nutze die bestehende Darstellung und Eingabesteuerung. Zeige die nächste Aktion vor dem Auslösen und gib nach der Eingabe eine sichtbare Rückmeldung. Bewahre das Solospiel ohne Netz und den zweiten Platz per Einladungslink.
+
+### Bedienung
+
+← → – Lenken und drehen · ↓ – Tempo holen · ↑ / Leertaste – Zur Kante hochziehen · Maus ziehen – Fahrtrichtung wählen
+
+Links nach unten ziehen für Tempo. Für den Sprung „Sprung“ bis zum Wellenkamm halten.
+
+### Was sich im Spiel gezeigt hat
+
+Die Richtung beim Absprung zählt vor dem Verlassen der Welle. Die Hilfe nennt deshalb das Halten bis zum Kamm und zeigt den Vorsprung auch vor weißer Gischt.
+
+Lichtstreifen laufen über die steile Wasserwand. Die Kamera bringt Brett und Kamm näher zusammen. Der Balken für den Vorsprung hat einen eigenen dunklen Hintergrund.
+
+### Wiederholbare Prüfung
+
+Unterhalb des Kamms beschleunigen, hochziehen und nach dem Sprung lenken. Den Vorsprung bis zum Rundenergebnis verfolgen.
+
+Mit eingerichteter Testumgebung laufen `npm test`, `npm run test:browser`, `npm run test:online`. Für die letzte Prüfung brauchen die beiden Browser eine Netzverbindung. Die [Architektur](docs/ARCHITEKTUR.md) nennt die verwendeten Bausteine und die Grenzen der Prüfung.
+
+### Bildvergleich
+
+Bild 3 von 12, Spielschritt 76 im selben Ablauf. [Spielszene als GIF ansehen](bilder/spiel.gif).
+
+| Vorher | Nachher |
+| --- | --- |
+| ![Brecherkante vor der Änderung](bilder/steuerung-vorher.jpg) | ![Brecherkante nach der Änderung](bilder/steuerung-nachher.jpg) |

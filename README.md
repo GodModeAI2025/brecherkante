@@ -2,6 +2,8 @@
 
 [**Spielen**](https://godmodeai2025.github.io/brecherkante/)
 
+[**Spielszene als GIF** · 3,0 s](bilder/spiel.gif) · [Vorher und nachher](PROMPT.md#bildvergleich) · [Steuerung](PROMPT.md#bedienung) · [Architektur](docs/ARCHITEKTUR.md)
+
 Auf der Flanke einer großen Welle zählt jeder gefahrene Meter. Der Abstand zur weißen Gischt ist deine Reserve. Eine Landung bringt 135 Punkte, jede halbe Drehung in der Luft weitere 55.
 
 ## Start und Steuerung

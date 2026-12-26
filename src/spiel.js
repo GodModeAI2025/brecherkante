@@ -49,7 +49,9 @@ const water=new T.ShaderMaterial({
       vec3 color=mix(sea,vec3(.005,.365,.424),wall);
       float light=smoothstep(.41,1.,f+.17*(a-.5)+.055*(b-.5))*hill;
       color+=vec3(.09,.69,.34)*pow(light,1.8)*(.57+.87*fil);
-      color*=.39+.56*a+.42*b+.21*fil;
+      float caustic=1.-smoothstep(.0,.104,abs(fil+.28*rip-.74));
+      color*=.35+.55*a+.46*b+.23*fil;
+      color+=vec3(.01,.13,.11)*wall*caustic;
       color*=1.-.7*broken*smoothstep(0.,.4,f);
       color=mix(color,vec3(.19,.57,.84),fr*.55)+spec*.92;
       float crest=hill*smoothstep(.865,1.004,f+(b-.5)*.24+(salt-.5)*.17);
@@ -244,8 +246,8 @@ function draw(dt,t){
     vec(.31*s+.095,.435-crouch,.24),vec(.42*s,.1,0),vec(.12+.46*s,1.04-crouch+s*roll,.23),vec(.13+.72*s,1.015-crouch+s*roll,.38),s*.39
   ],.95);
   const cover=state.phase==='intro',small=camera.aspect<1;
-  const zoom=small?1.31:1;
-  const aim=vec(cover&&!small?-8:1,7.8+y*.27+h*3.6,1);
+  const zoom=small?1.08:.84;
+  const aim=vec(cover&&!small?-8:1,6.7+y*.4+h*4.4,1);
   view(vec(6+turn*1.9,11.5+y*.21+h*4,49*zoom),aim,46+speed*.28,dt,3.8,roll*.22);
   setText('#points',score().toLocaleString('de-DE'));setText('#meters',floor(distance)+' m');setText('#speed',round(speed*3.6));
   meter('#leadBar i',gap/14.5);setText('#leadBar b',gap.toFixed(1).replace('.',',')+' m');
@@ -264,7 +266,7 @@ const duo=race({
 });
 run({duo,id:'brecherkante',title:'Brecher\nkante',over:'Südpazifik   /   Freies Surfen',text:'Bleib vor der weißen Gischt. Hol in der Tiefe Tempo und dreh dich über dem Wellenkamm.',
   start:'Anpaddeln',aside:'Jeder Meter zählt. Eine Landung bringt 135 Punkte.',
-  keys:'← →   Lenken & drehen     ↓   Tempo     ↑   Über die Kante\nMaus gedrückt halten und in die Fahrtrichtung ziehen',
-  phone:'Links steuern, nach unten für Tempo. Nach oben springen, in der Luft drehen.',
+  controls:[['← →','Lenken und drehen'],['↓','Tempo holen'],['↑ / Leertaste','Zur Kante hochziehen'],['Maus ziehen','Fahrtrichtung wählen']],
+  phone:'Links nach unten ziehen für Tempo. Für den Sprung „Sprung“ bis zum Wellenkamm halten.',
   actions:[['Space','Sprung','␣']],mouseAxis:true,loss:'Die Welle hat dich eingeholt',setup,reset,tick,draw,idle:(dt,t)=>draw(dt,t*.38)
 });
